@@ -1,0 +1,50 @@
+name,low,mid,high,unit,basis,source_key,note
+student_total,6352,6352,6352,people,cited,uitm_facts,UiTM Kampus Sungai Petani (Merbok) listed students; page undated
+student_decay_km,0.4,0.8,1.5,km,assumed,,How quickly student visits fall with distance from UiTM
+employed_share,0.4185,0.4185,0.4185,share,cited,dosm_lfs;dosm_pop,Kuala Muda 2024: 239.1k employed / 571.3k people
+farmer_share,0.02,0.08,0.18,share of employed,assumed,,No district figure found; scaled by crop land and ponds in the zone
+near_reach,0.02,0.06,0.15,share,assumed,,Share of people in the ~2 km ring who pass the zone
+freq_food,0.25,0.5,0.9,purchases/person/day,assumed,,Food or drinks bought outside home
+freq_fruit,0.02,0.05,0.12,purchases/person/day,assumed,,Fruit or juice
+freq_goods,0.1,0.2,0.4,purchases/person/day,assumed,,Daily goods
+spend_food,4,7,12,RM/purchase,assumed,,Below the RM15-19 delivery orders in Eu et al. (2021)
+spend_fruit,3,6,12,RM/purchase,assumed,,
+spend_goods,4,9,18,RM/purchase,assumed,,
+margin_food,0.35,0.5,0.65,share,assumed,,Gross margin after ingredients
+margin_fruit,0.2,0.35,0.5,share,assumed,,
+margin_goods,0.1,0.18,0.25,share,assumed,,
+comp_food,1,1,1,per mapped food outlet,assumed,,Competing share of food outlets
+comp_fruit,0.05,0.1,0.2,per mapped shop,assumed,,Shops that also sell fruit
+comp_goods,0.3,0.5,0.7,per mapped shop,assumed,,Shops that sell daily goods
+wage_month,1700,1700,2000,RM/month,cited,wage_1700;wage_2000,Minimum wage RM1700 now; RM2000 from June 2027
+days_popup,4,8,12,days/month,assumed,,
+days_gerai,22,26,28,days/month,assumed,,
+days_kedai,26,28,30,days/month,assumed,,
+pull_popup,0.4,0.7,1,relative to gerai,assumed,,
+pull_gerai,1,1,1,relative to gerai,assumed,,Reference
+pull_kedai,1.1,1.5,2.2,relative to gerai,assumed,,
+cap_popup,50,80,120,customers/day,assumed,,Serving capacity
+cap_gerai,80,120,180,customers/day,assumed,,
+cap_kedai,120,200,320,customers/day,assumed,,
+rent_popup,20,50,150,RM/day,assumed,,Site fee
+rent_kedai,600,1200,2500,RM/month,assumed,,No Merbok rent data found
+staff_popup,1,1,2,people,assumed,,Includes the owner
+staff_gerai,1,1,2,people,assumed,,
+staff_kedai,2,2,3,people,assumed,,
+other_popup,10,25,50,RM/trading day,assumed,,Transport and utilities
+other_gerai,5,12,25,RM/trading day,assumed,,
+other_kedai,15,30,60,RM/trading day,assumed,,
+setup_popup,20,60,150,RM/month,assumed,,Equipment spread over its life
+setup_gerai,80,200,400,RM/month,assumed,,
+setup_kedai,500,1000,2200,RM/month,assumed,,
+student_teaching,0.5,0.7,0.9,share,assumed,,Students around on a teaching day
+student_break,0,0.05,0.15,share,assumed,,Students around during semester break
+break_share,0.2,0.3,0.4,share of year,assumed,,Part of the year outside teaching weeks
+student_goes_out,0.1,0.3,0.6,share,assumed,,Students who leave campus and pass outlets that day
+student_not_in_pop,0.4,0.7,1,share,assumed,,Students not already in the population map; avoids counting them twice
+elsewhere,10,35,100,outlet equivalents,assumed,,Pull of campus canteens and Sungai Petani town and unmapped sellers
+taste_spread,0.1,0.25,0.4,log sd,assumed,,Uncertainty in what each group likes
+packaging,0.2,0.5,1,RM/order,assumed,,Containers; bags; payment fees
+waste,0.03,0.08,0.15,share of sales,assumed,,Unsold or spoiled stock
+overhead_month,50,150,350,RM/month,assumed,,Licences; repairs; cleaning; SOCSO/EPF
+rent_gerai,50,250,800,RM/month,assumed,mbpj_esewa;mykiosk,Council examples elsewhere are RM20-210 and RM150; range widened for private sites
