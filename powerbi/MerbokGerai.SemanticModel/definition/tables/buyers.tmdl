@@ -1,0 +1,63 @@
+table buyers
+	lineageTag: 8cbc7685-5257-5c46-8c3e-1d24ecdca372
+
+	measure 'Buyer Share' = AVERAGE ( buyers[share] )
+		formatString: 0%
+		lineageTag: 35a4895d-ac81-5af6-97ac-92408959fcf6
+
+	column product
+		dataType: string
+		lineageTag: f5f2ae21-3b90-56fe-85f0-62e09aa06086
+		summarizeBy: none
+		sourceColumn: product
+
+	column group
+		dataType: string
+		lineageTag: ebfbf741-2ef5-54f3-a2e0-6063949ba6fd
+		summarizeBy: none
+		sourceColumn: group
+		sortByColumn: group_order
+
+	column share
+		dataType: double
+		formatString: 0%
+		lineageTag: 9815c194-38e2-5fa9-8db7-acac2a188717
+		summarizeBy: none
+		sourceColumn: share
+
+	column zone
+		dataType: string
+		lineageTag: f01b2c60-9104-5bb7-9d4b-b2f812cbff85
+		summarizeBy: none
+		sourceColumn: zone
+
+	column rank
+		dataType: int64
+		formatString: 0
+		lineageTag: ec4da35b-0cc7-5492-8250-a2dfd57c3942
+		summarizeBy: none
+		sourceColumn: rank
+
+	column group_order
+		dataType: int64
+		formatString: 0
+		lineageTag: ee7599ee-9c41-5048-bd8b-1928ca03a7f8
+		summarizeBy: none
+		sourceColumn: group_order
+
+	partition buyers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\buyers.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {
+				        {"product", type text},
+				        {"group", type text},
+				        {"share", type number},
+				        {"zone", type text},
+				        {"rank", Int64.Type},
+				        {"group_order", Int64.Type}
+				    }, "en-US")
+				in
+				    Typed

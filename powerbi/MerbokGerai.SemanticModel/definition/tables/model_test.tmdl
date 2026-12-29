@@ -1,0 +1,52 @@
+table model_test
+	lineageTag: 07ee2236-d8e8-54e7-b2e1-4560f49b3ac8
+
+	column model
+		dataType: string
+		lineageTag: 03d78821-4379-52f6-9b96-1ff61b7de18e
+		summarizeBy: none
+		sourceColumn: model
+
+	column deviance
+		dataType: double
+		formatString: 0.000
+		lineageTag: 769b634b-ecc8-5db8-8a63-2e56e45c468b
+		summarizeBy: none
+		sourceColumn: deviance
+
+	column top10_capture
+		dataType: double
+		formatString: 0%
+		lineageTag: 49467716-1718-53e7-ae2f-18c59c5073ad
+		summarizeBy: none
+		sourceColumn: top10_capture
+
+	column top10_lo
+		dataType: double
+		formatString: 0%
+		lineageTag: b8385ced-8d77-5639-99eb-4616d6d7d769
+		summarizeBy: none
+		sourceColumn: top10_lo
+
+	column top10_hi
+		dataType: double
+		formatString: 0%
+		lineageTag: aaa7fc0e-48d5-565c-b6dc-d2b6846aae81
+		summarizeBy: none
+		sourceColumn: top10_hi
+
+	partition model_test = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\model_test.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {
+				        {"model", type text},
+				        {"deviance", type number},
+				        {"top10_capture", type number},
+				        {"top10_lo", type number},
+				        {"top10_hi", type number}
+				    }, "en-US")
+				in
+				    Typed

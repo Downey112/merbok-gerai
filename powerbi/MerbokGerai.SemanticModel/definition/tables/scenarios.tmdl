@@ -1,0 +1,64 @@
+table scenarios
+	lineageTag: 27fcce68-5ada-5384-b676-859e4159f3ac
+
+	measure 'Scenario Chance' = MAX ( scenarios[p_break_even] )
+		formatString: 0%
+		lineageTag: d8709dbb-999a-582b-84d9-8985700735ff
+
+	column scenario
+		dataType: string
+		lineageTag: 9fe69b7b-afb3-5286-bf7e-2678e498e4fa
+		summarizeBy: none
+		sourceColumn: scenario
+		sortByColumn: scenario_order
+
+	column scenario_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b2fdab5-5180-5f91-9f71-7821b3f035c8
+		summarizeBy: none
+		sourceColumn: scenario_order
+
+	column p_break_even
+		dataType: double
+		formatString: 0%
+		lineageTag: eacf91ac-dafa-5e6e-8649-803efea1be73
+		summarizeBy: none
+		sourceColumn: p_break_even
+
+	column profit_median
+		dataType: double
+		formatString: "RM"#,0;-"RM"#,0;"RM"0
+		lineageTag: dcb1e338-e5d8-56ba-bd93-e15a30c63638
+		summarizeBy: none
+		sourceColumn: profit_median
+
+	column customers
+		dataType: double
+		formatString: 0
+		lineageTag: ade4fa3f-6fd1-5586-b166-cfb2484afe1f
+		summarizeBy: none
+		sourceColumn: customers
+
+	column same_best
+		dataType: string
+		lineageTag: 3437c393-5a36-528a-843e-368ae92b703d
+		summarizeBy: none
+		sourceColumn: same_best
+
+	partition scenarios = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\scenarios.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {
+				        {"scenario", type text},
+				        {"scenario_order", Int64.Type},
+				        {"p_break_even", type number},
+				        {"profit_median", type number},
+				        {"customers", type number},
+				        {"same_best", type text}
+				    }, "en-US")
+				in
+				    Typed

@@ -1,0 +1,48 @@
+table crops
+	lineageTag: f115c83b-94be-5d60-b838-586927cf9f68
+
+	measure 'Harvest 2024' = CALCULATE ( SUM ( crops[production] ), crops[year] = 2024 )
+		formatString: #,0
+		lineageTag: 8016fd45-ecb2-5855-bf06-a27f9ff64c13
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 686818e1-9de6-5897-9d96-3d1bd45301a7
+		summarizeBy: none
+		sourceColumn: year
+
+	column crop
+		dataType: string
+		lineageTag: f16d4b1d-74be-532f-92c2-bb716b71ffa8
+		summarizeBy: none
+		sourceColumn: crop
+
+	column production
+		dataType: double
+		formatString: #,0
+		lineageTag: a4332df4-d666-50ad-bf4a-8bab7f17af7a
+		summarizeBy: none
+		sourceColumn: production
+
+	column planted_area
+		dataType: double
+		formatString: #,0
+		lineageTag: 4977f444-ef04-5538-ae2e-851f9263f457
+		summarizeBy: none
+		sourceColumn: planted_area
+
+	partition crops = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\crops.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {
+				        {"year", Int64.Type},
+				        {"crop", type text},
+				        {"production", type number},
+				        {"planted_area", type number}
+				    }, "en-US")
+				in
+				    Typed

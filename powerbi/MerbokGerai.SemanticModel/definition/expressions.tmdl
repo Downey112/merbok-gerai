@@ -1,0 +1,4 @@
+expression DataFolder = "C:\path\to\merbok-gerai\powerbi\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: f872f420-59bc-5959-bf00-a7c628bc4a94
+
+	annotation PBI_ResultType = Text

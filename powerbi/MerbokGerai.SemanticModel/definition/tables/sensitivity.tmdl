@@ -1,0 +1,44 @@
+table sensitivity
+	lineageTag: 617ab61e-bb89-58a4-ae3d-445788621757
+
+	measure 'Input Effect' = SUM ( sensitivity[effect] )
+		formatString: +0.00;-0.00
+		lineageTag: 3e8a96f3-4761-50fe-b808-050d4e3ff0a1
+
+	measure 'Input Strength' = SUM ( sensitivity[strength] )
+		formatString: 0.00
+		lineageTag: 099644f9-4ba8-5ac8-9c6f-6594d84c574a
+
+	column input
+		dataType: string
+		lineageTag: 4dce42ee-6e82-5b74-9c52-d36cd6073efa
+		summarizeBy: none
+		sourceColumn: input
+
+	column effect
+		dataType: double
+		formatString: +0.00;-0.00
+		lineageTag: 71443f6c-f412-56ff-b14d-a99af1d7c6e2
+		summarizeBy: none
+		sourceColumn: effect
+
+	column strength
+		dataType: double
+		formatString: 0.00
+		lineageTag: 9b7a3fc6-9b3f-5e4d-bdca-e47a2b782c06
+		summarizeBy: none
+		sourceColumn: strength
+
+	partition sensitivity = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\sensitivity.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {
+				        {"input", type text},
+				        {"effect", type number},
+				        {"strength", type number}
+				    }, "en-US")
+				in
+				    Typed

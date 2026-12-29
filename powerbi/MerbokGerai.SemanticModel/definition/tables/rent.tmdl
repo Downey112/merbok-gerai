@@ -1,0 +1,21 @@
+table rent
+	lineageTag: 416188b4-687d-5d47-8bd1-6b40d0462807
+
+	column rent
+		dataType: int64
+		formatString: "RM"0
+		lineageTag: 9061e1de-07b0-5867-a9c2-3445432abbd3
+		summarizeBy: none
+		sourceColumn: rent
+
+	partition rent = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\rent.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {
+				        {"rent", Int64.Type}
+				    }, "en-US")
+				in
+				    Typed

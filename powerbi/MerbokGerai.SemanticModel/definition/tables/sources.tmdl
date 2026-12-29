@@ -1,0 +1,34 @@
+table sources
+	lineageTag: 4aff949f-437a-5d6e-9ffd-5d5be62c5d33
+
+	column kind
+		dataType: string
+		lineageTag: 963f38d8-6b2f-5d01-b842-6bbfedf1f676
+		summarizeBy: none
+		sourceColumn: kind
+
+	column reference
+		dataType: string
+		lineageTag: 6346feb1-a118-5380-a1c4-cd0f0c4efef3
+		summarizeBy: none
+		sourceColumn: reference
+
+	column used_for
+		dataType: string
+		lineageTag: d53b25d7-efb1-5e10-91ff-b0f30390e778
+		summarizeBy: none
+		sourceColumn: used_for
+
+	partition sources = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\sources.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {
+				        {"kind", type text},
+				        {"reference", type text},
+				        {"used_for", type text}
+				    }, "en-US")
+				in
+				    Typed

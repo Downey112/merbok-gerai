@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "MerbokGerai"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d2512b34-0511-5937-a922-37dddefd5610"
+  }
+}

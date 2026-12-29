@@ -1,0 +1,252 @@
+table options
+	lineageTag: afea9fb4-0bd1-52af-b25b-5fda0e97418f
+
+	measure 'Best Area' = MAXX ( TOPN ( 1, options, options[profit_median], DESC, options[rank], ASC ), options[zone] )
+		lineageTag: 67b0f103-f12f-59c3-98e5-11fa53b24971
+
+	measure 'Best Chance' = MAXX ( TOPN ( 1, options, options[profit_median], DESC, options[rank], ASC ), options[p_break_even] )
+		formatString: 0%
+		lineageTag: 8bb3db4b-eb06-57fa-a45f-89a625befad1
+
+	measure 'Best Customers' = MAXX ( TOPN ( 1, options, options[profit_median], DESC, options[rank], ASC ), options[customers_teaching] )
+		formatString: 0
+		lineageTag: 26f258ec-e868-5095-9454-c444a92d5d56
+
+	measure 'Best Profit' = MAXX ( TOPN ( 1, options, options[profit_median], DESC, options[rank], ASC ), options[profit_median] )
+		formatString: "RM"#,0;-"RM"#,0;"RM"0
+		lineageTag: 067013d0-ccd7-595b-a8d0-bae61575b2e3
+
+	measure 'Best People' = MAXX ( TOPN ( 1, options, options[profit_median], DESC, options[rank], ASC ), options[people] )
+		formatString: #,0
+		lineageTag: 5c5fbfc5-3c2f-53a5-b4ca-02344f13c71c
+
+	measure 'Label Area' = "ranked 1 of 92 zones"
+		lineageTag: 4b748e75-4ba9-5be5-87f8-99971dbfae62
+
+	measure 'Label Chance' = "of simulated cases cover all costs"
+		lineageTag: 4a90b40e-5dbb-5bea-a601-a14c23b839ec
+
+	measure 'Label Customers' = "simulated, per teaching day"
+		lineageTag: c063a530-fb20-5485-86ed-ffd7beec5c37
+
+	measure 'Label Profit' = "a month, after paying every worker"
+		lineageTag: 4217b903-d5d1-5f8f-9c68-9325f6220696
+
+	measure 'Label People' = "living in the zone"
+		lineageTag: 01cc3844-890f-5f32-ac3a-81f68e4ac939
+
+	measure East = AVERAGE ( options[lon] )
+		formatString: 0.000
+		lineageTag: d4355907-ead1-55bd-a8ec-6b23d148ca86
+
+	measure North = AVERAGE ( options[lat] )
+		formatString: 0.000
+		lineageTag: 15d2fb86-014a-5bf6-89f6-050e3072b766
+
+	measure Residents = SUM ( options[people] )
+		formatString: #,0
+		lineageTag: 2959b7a4-7ecb-5b29-90f6-0a9295e9dc7f
+
+	measure 'Highest Chance' = MAX ( options[p_break_even] )
+		formatString: 0%
+		lineageTag: 1faa5574-50cc-56f0-a34b-11491c3a8d52
+
+	measure 'Customers Needed' =
+			VAR p = SELECTEDVALUE ( price[price], 7 )
+			VAR r = SELECTEDVALUE ( rent[rent], 250 )
+			VAR w = SELECTEDVALUE ( workers[workers], 1 )
+			VAR keep = p * ( 0.50 - 0.08 ) - 0.50
+			RETURN ROUNDUP ( DIVIDE ( w * 1700 + r + 26 * 12 + 200 + 150, 26 * keep ), 0 )
+		formatString: 0
+		lineageTag: 50106f5e-7a0f-53e8-b57f-612fb7b989f7
+
+	measure 'Customers Expected' = CALCULATE ( MAX ( options[customers_teaching] ), options[rank] = 1, options[product] = "Food and drinks", options[format] = "Gerai" )
+		formatString: 0
+		lineageTag: 449da111-e967-5b4b-bc72-5257c333985e
+
+	measure 'Customer Gap' = [Customers Expected] - [Customers Needed]
+		formatString: +0;-0;0
+		lineageTag: a101dedb-7842-550b-9d06-fba1a28cfb25
+
+	measure Answer = IF ( [Customer Gap] >= 0, "Could cover costs", "Falls short" )
+		lineageTag: 83c8ff04-f3bf-55df-ac8d-39ebb8ada759
+
+	measure 'Label Needed' = "a day, to cover every cost"
+		lineageTag: 4e5d8f78-2d1a-5f0f-8a57-61277761a83d
+
+	measure 'Label Expected' = "a day, at the best area"
+		lineageTag: e665bfd4-8666-59e9-94d6-a6905ee71ddc
+
+	measure 'Label Gap' = "expected minus needed"
+		lineageTag: 9fd47451-3ed2-55f1-801b-cfe4cb4d140e
+
+	measure 'Label Answer' = "under these settings"
+		lineageTag: 8ae58936-fcb8-5f14-9bec-505f89d3efda
+
+	column product
+		dataType: string
+		lineageTag: 1b71ea36-9e03-510e-a64f-48d0bf0b6129
+		summarizeBy: none
+		sourceColumn: product
+
+	column format
+		dataType: string
+		lineageTag: 9b27b6ae-c04c-5d61-87a0-7ee802f9982f
+		summarizeBy: none
+		sourceColumn: format
+
+	column p_break_even
+		dataType: double
+		formatString: 0%
+		lineageTag: 88074df7-afed-5238-ad8c-0f2fb9671e9b
+		summarizeBy: none
+		sourceColumn: p_break_even
+
+	column profit_p5
+		dataType: double
+		formatString: "RM"#,0;-"RM"#,0;"RM"0
+		lineageTag: c5fe48e6-7fb7-5a60-a37c-cc2d4eb5635a
+		summarizeBy: none
+		sourceColumn: profit_p5
+
+	column profit_median
+		dataType: double
+		formatString: "RM"#,0;-"RM"#,0;"RM"0
+		lineageTag: 6eb376d7-6619-5404-9441-551e734fefed
+		summarizeBy: none
+		sourceColumn: profit_median
+
+	column profit_p95
+		dataType: double
+		formatString: "RM"#,0;-"RM"#,0;"RM"0
+		lineageTag: 676514e6-9528-55b3-b16e-f1ae06fab635
+		summarizeBy: none
+		sourceColumn: profit_p95
+
+	column customers_teaching
+		dataType: double
+		formatString: 0
+		lineageTag: 54b1484e-4806-550e-9f5e-8c11bd5de427
+		summarizeBy: none
+		sourceColumn: customers_teaching
+
+	column customers_break
+		dataType: double
+		formatString: 0
+		lineageTag: cf8793d7-09bd-58c4-9394-da41f096e07e
+		summarizeBy: none
+		sourceColumn: customers_break
+
+	column top10_share
+		dataType: double
+		formatString: 0%
+		lineageTag: cdc053d7-4613-5075-b57d-51462dda17d0
+		summarizeBy: none
+		sourceColumn: top10_share
+
+	column zone
+		dataType: string
+		lineageTag: ac950446-5def-5924-8b27-1daf5925e60d
+		summarizeBy: none
+		sourceColumn: zone
+
+	column rank
+		dataType: int64
+		formatString: 0
+		lineageTag: e2c17849-b22c-54d7-9517-c42afa6ce92a
+		summarizeBy: none
+		sourceColumn: rank
+
+	column tier
+		dataType: string
+		lineageTag: a6066572-26eb-5aa7-afc7-a4479d8b9a9f
+		summarizeBy: none
+		sourceColumn: tier
+		sortByColumn: tier_order
+
+	column tier_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 074a168c-cf3b-5b70-8cf4-b50889ab49c9
+		summarizeBy: none
+		sourceColumn: tier_order
+
+	column lat
+		dataType: double
+		formatString: 0.000
+		lineageTag: 46b39dd8-93cc-5120-b6d9-876059a066c4
+		summarizeBy: none
+		sourceColumn: lat
+
+	column lon
+		dataType: double
+		formatString: 0.000
+		lineageTag: ea3fad3c-61d9-502d-853d-31194aada2a1
+		summarizeBy: none
+		sourceColumn: lon
+
+	column km_uitm
+		dataType: double
+		formatString: 0.0
+		lineageTag: 8fa56fbe-69e8-5392-9dd7-1654d6a9a64c
+		summarizeBy: none
+		sourceColumn: km_uitm
+
+	column near_km
+		dataType: double
+		formatString: 0.0
+		lineageTag: ed27ce69-6b21-5e3d-8c7f-a5d897509d31
+		summarizeBy: none
+		sourceColumn: near_km
+
+	column food
+		dataType: int64
+		formatString: 0
+		lineageTag: b6f0ba90-a6a8-5c5d-8c28-0a3a08b1f69c
+		summarizeBy: none
+		sourceColumn: food
+
+	column food_expected
+		dataType: double
+		formatString: 0.0
+		lineageTag: e00c0355-5d44-5828-b1aa-916c76a91ce7
+		summarizeBy: none
+		sourceColumn: food_expected
+
+	column people
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8044bf1f-fc12-5842-bece-b3334d8fde02
+		summarizeBy: none
+		sourceColumn: people
+
+	partition options = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\options.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {
+				        {"product", type text},
+				        {"format", type text},
+				        {"p_break_even", type number},
+				        {"profit_p5", type number},
+				        {"profit_median", type number},
+				        {"profit_p95", type number},
+				        {"customers_teaching", type number},
+				        {"customers_break", type number},
+				        {"top10_share", type number},
+				        {"zone", type text},
+				        {"rank", Int64.Type},
+				        {"tier", type text},
+				        {"tier_order", Int64.Type},
+				        {"lat", type number},
+				        {"lon", type number},
+				        {"km_uitm", type number},
+				        {"near_km", type number},
+				        {"food", Int64.Type},
+				        {"food_expected", type number},
+				        {"people", Int64.Type}
+				    }, "en-US")
+				in
+				    Typed

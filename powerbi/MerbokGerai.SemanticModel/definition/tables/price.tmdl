@@ -1,0 +1,21 @@
+table price
+	lineageTag: bb114289-6beb-5400-aa36-5044d18c3144
+
+	column price
+		dataType: int64
+		formatString: "RM"0
+		lineageTag: 04ae019f-9c29-50cf-b2f4-3aeb02e9dd8d
+		summarizeBy: none
+		sourceColumn: price
+
+	partition price = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\price.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {
+				        {"price", Int64.Type}
+				    }, "en-US")
+				in
+				    Typed
