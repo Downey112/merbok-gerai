@@ -1,0 +1,56 @@
+{
+ "food": {
+  "chosen": "negative_binomial",
+  "folds_converged": {
+   "population_only": true,
+   "negative_binomial": true,
+   "random_forest": true
+  },
+  "buffered": {
+   "diff": -0.05002269520074779,
+   "lo": -0.13564708544990584,
+   "hi": 0.015095401458898474
+  },
+  "aic_poisson": 1343.5137283393015,
+  "aic_nb": 1139.50536802036,
+  "alpha": 2.366625646929641,
+  "vif": {
+   "log_pop": 2.91006299331817,
+   "log_pop_near": 2.2478645756930944,
+   "built": 2.441282394437072,
+   "crop": 1.1515022506985164,
+   "log_road": 1.7611399309133846,
+   "anchors": 1.652762051914994,
+   "industrial": 1.0835611185385152
+  },
+  "morans_i": 0.0021180843701852697,
+  "morans_p": 0.29
+ },
+ "shop": {
+  "chosen": "negative_binomial",
+  "folds_converged": {
+   "population_only": true,
+   "negative_binomial": true,
+   "random_forest": true
+  },
+  "buffered": {
+   "diff": -0.034809618771047934,
+   "lo": -0.36571577522832743,
+   "hi": 0.4410795313543795
+  },
+  "aic_poisson": 2142.860653335133,
+  "aic_nb": 1351.394420875501,
+  "alpha": 3.7038269517194706,
+  "vif": {
+   "log_pop": 2.91006299331817,
+   "log_pop_near": 2.2478645756930944,
+   "built": 2.441282394437072,
+   "crop": 1.1515022506985164,
+   "log_road": 1.7611399309133846,
+   "anchors": 1.652762051914994,
+   "industrial": 1.0835611185385152
+  },
+  "morans_i": 0.02824737791394201,
+  "morans_p": 0.024
+ }
+}
