@@ -5,12 +5,14 @@ table scenarios
 		formatString: 0%
 		lineageTag: d8709dbb-999a-582b-84d9-8985700735ff
 
+	measure 'Scenario Colour' = IF ( MAX ( scenarios[scenario_order] ) = 1, "#0F766E", "#8CC5BE" )
+		lineageTag: 7f141546-c659-55e0-8e17-18221cb6f74c
+
 	column scenario
 		dataType: string
 		lineageTag: 9fe69b7b-afb3-5286-bf7e-2678e498e4fa
 		summarizeBy: none
 		sourceColumn: scenario
-		sortByColumn: scenario_order
 
 	column scenario_order
 		dataType: int64

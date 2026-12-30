@@ -1,0 +1,53 @@
+table checks
+	lineageTag: 3653b2bf-a4da-53f8-a244-12ee9db295ac
+
+	measure 'Check Colour' = IF ( MAX ( checks[verdict] ) = "Holds up", "#0F766E", "#B45309" )
+		lineageTag: 25b6adb5-89d7-5a12-88c5-8a5f5ff47334
+
+	column question
+		dataType: string
+		lineageTag: c090395c-580c-577e-9012-9e015d1720de
+		summarizeBy: none
+		sourceColumn: question
+		sortByColumn: check_order
+
+	column what_we_did
+		dataType: string
+		lineageTag: 79af9521-88eb-5d80-9ec1-89713d80635d
+		summarizeBy: none
+		sourceColumn: what_we_did
+
+	column what_happened
+		dataType: string
+		lineageTag: fde9cb4d-34ba-5fc9-b769-24d1a549efa0
+		summarizeBy: none
+		sourceColumn: what_happened
+
+	column verdict
+		dataType: string
+		lineageTag: 9aa4619d-1ab1-530d-a6c2-fd67ddf557d8
+		summarizeBy: none
+		sourceColumn: verdict
+
+	column check_order
+		dataType: int64
+		formatString: 0
+		lineageTag: e2d3da99-057c-57db-9121-5e57484c8be2
+		summarizeBy: none
+		sourceColumn: check_order
+
+	partition checks = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\checks.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {
+				        {"question", type text},
+				        {"what_we_did", type text},
+				        {"what_happened", type text},
+				        {"verdict", type text},
+				        {"check_order", Int64.Type}
+				    }, "en-US")
+				in
+				    Typed

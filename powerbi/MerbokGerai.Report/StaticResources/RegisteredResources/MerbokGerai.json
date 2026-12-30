@@ -2,7 +2,7 @@
   "name": "MerbokGerai",
   "dataColors": [
     "#0F766E",
-    "#5EAAA3",
+    "#8CC5BE",
     "#CBD5E1",
     "#94A3B8",
     "#B45309",
@@ -11,8 +11,10 @@
   "background": "#FFFFFF",
   "foreground": "#0F172A",
   "tableAccent": "#0F766E",
+  "backgroundNeutral": "#8CC5BE",
+  "backgroundLight": "#E6F2F0",
   "good": "#16A34A",
-  "neutral": "#64748B",
+  "neutral": "#52606D",
   "bad": "#DC2626",
   "textClasses": {
     "callout": {
@@ -31,9 +33,9 @@
       "color": "#0F172A"
     },
     "label": {
-      "fontSize": 9,
+      "fontSize": 10,
       "fontFace": "Segoe UI",
-      "color": "#64748B"
+      "color": "#52606D"
     }
   },
   "visualStyles": {
@@ -43,7 +45,7 @@
           {
             "color": {
               "solid": {
-                "color": "#F4F6F9"
+                "color": "#F3F6F5"
               }
             },
             "transparency": 0
@@ -53,7 +55,7 @@
           {
             "color": {
               "solid": {
-                "color": "#F4F6F9"
+                "color": "#F3F6F5"
               }
             },
             "transparency": 0
@@ -110,10 +112,10 @@
           {
             "fontColor": {
               "solid": {
-                "color": "#64748B"
+                "color": "#52606D"
               }
             },
-            "fontSize": 9
+            "fontSize": 10
           }
         ]
       }
@@ -149,10 +151,10 @@
           {
             "labelColor": {
               "solid": {
-                "color": "#64748B"
+                "color": "#52606D"
               }
             },
-            "fontSize": 9,
+            "fontSize": 10,
             "fontFamily": "Segoe UI",
             "showAxisTitle": false,
             "gridlineShow": false
@@ -162,10 +164,10 @@
           {
             "labelColor": {
               "solid": {
-                "color": "#64748B"
+                "color": "#52606D"
               }
             },
-            "fontSize": 9,
+            "fontSize": 10,
             "fontFamily": "Segoe UI",
             "showAxisTitle": false,
             "gridlineShow": true,
@@ -180,11 +182,11 @@
           {
             "show": true,
             "position": "Top",
-            "fontSize": 9,
+            "fontSize": 10,
             "showTitle": false,
             "labelColor": {
               "solid": {
-                "color": "#64748B"
+                "color": "#52606D"
               }
             }
           }
@@ -197,10 +199,10 @@
           {
             "labelColor": {
               "solid": {
-                "color": "#64748B"
+                "color": "#52606D"
               }
             },
-            "fontSize": 9,
+            "fontSize": 10,
             "fontFamily": "Segoe UI",
             "showAxisTitle": false
           }
@@ -209,10 +211,10 @@
           {
             "labelColor": {
               "solid": {
-                "color": "#64748B"
+                "color": "#52606D"
               }
             },
-            "fontSize": 9,
+            "fontSize": 10,
             "fontFamily": "Segoe UI",
             "showAxisTitle": false,
             "show": false
@@ -226,10 +228,10 @@
           {
             "labelColor": {
               "solid": {
-                "color": "#64748B"
+                "color": "#52606D"
               }
             },
-            "fontSize": 9,
+            "fontSize": 10,
             "fontFamily": "Segoe UI",
             "showAxisTitle": false,
             "gridlineShow": false
@@ -239,10 +241,10 @@
           {
             "labelColor": {
               "solid": {
-                "color": "#64748B"
+                "color": "#52606D"
               }
             },
-            "fontSize": 9,
+            "fontSize": 10,
             "fontFamily": "Segoe UI",
             "showAxisTitle": false,
             "gridlineShow": true,
@@ -257,7 +259,7 @@
           {
             "show": true,
             "position": "Top",
-            "fontSize": 9,
+            "fontSize": 10,
             "showTitle": false
           }
         ]
@@ -269,10 +271,10 @@
           {
             "labelColor": {
               "solid": {
-                "color": "#64748B"
+                "color": "#52606D"
               }
             },
-            "fontSize": 9,
+            "fontSize": 10,
             "fontFamily": "Segoe UI",
             "showAxisTitle": false
           }
@@ -281,10 +283,10 @@
           {
             "labelColor": {
               "solid": {
-                "color": "#64748B"
+                "color": "#52606D"
               }
             },
-            "fontSize": 9,
+            "fontSize": 10,
             "fontFamily": "Segoe UI",
             "showAxisTitle": false,
             "gridlineShow": true,
@@ -299,7 +301,7 @@
           {
             "show": true,
             "position": "Top",
-            "fontSize": 9,
+            "fontSize": 10,
             "showTitle": false
           }
         ]
@@ -316,17 +318,17 @@
               }
             },
             "gridVertical": false,
-            "rowPadding": 2
+            "rowPadding": 4
           }
         ],
         "columnHeaders": [
           {
             "fontColor": {
               "solid": {
-                "color": "#64748B"
+                "color": "#52606D"
               }
             },
-            "fontSize": 9,
+            "fontSize": 10,
             "backColor": {
               "solid": {
                 "color": "#FFFFFF"
@@ -336,7 +338,7 @@
         ],
         "values": [
           {
-            "fontSize": 9,
+            "fontSize": 10,
             "fontColorPrimary": {
               "solid": {
                 "color": "#0F172A"
@@ -362,10 +364,10 @@
           {
             "fontColor": {
               "solid": {
-                "color": "#64748B"
+                "color": "#52606D"
               }
             },
-            "fontSize": 9
+            "fontSize": 10
           }
         ],
         "items": [

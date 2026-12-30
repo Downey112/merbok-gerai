@@ -3,7 +3,7 @@ table price
 
 	column price
 		dataType: int64
-		formatString: "RM"0
+		formatString: "RM"#,0
 		lineageTag: 04ae019f-9c29-50cf-b2f4-3aeb02e9dd8d
 		summarizeBy: none
 		sourceColumn: price

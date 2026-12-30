@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
   "name": "notes",
   "position": {
-    "x": 648,
-    "y": 400,
-    "z": 7000,
-    "height": 296,
-    "width": 608,
-    "tabOrder": 7000
+    "x": 644,
+    "y": 452,
+    "z": 9000,
+    "height": 252,
+    "width": 612,
+    "tabOrder": 9000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,9 +19,29 @@
               {
                 "textRuns": [
                   {
-                    "value": "Reading this page",
+                    "value": "What this means for you",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "13pt",
+                      "color": "#0F172A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Think of workers first.  ",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "12pt",
+                      "color": "#0F766E"
+                    }
+                  },
+                  {
+                    "value": "Open when people go to and from work, not only at student hours.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
                       "color": "#0F172A"
                     }
@@ -31,10 +51,18 @@
               {
                 "textRuns": [
                   {
-                    "value": "Students matter most right beside UiTM. A little further out, workers and other residents make up most buyers.",
+                    "value": "Fruit alone did badly.  ",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "12pt",
+                      "color": "#0F766E"
+                    }
+                  },
+                  {
+                    "value": "We guess people buy it far less often than meals. Local coconut, rambutan or durian in a drink is an idea to try, but we did not test it.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
+                      "fontSize": "12pt",
                       "color": "#0F172A"
                     }
                   }
@@ -43,10 +71,18 @@
               {
                 "textRuns": [
                   {
-                    "value": "Farmers and fishers look like a small group in the best zones. That share is assumed, so check it on the ground.",
+                    "value": "Ask local farmers.  ",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "12pt",
+                      "color": "#0F766E"
+                    }
+                  },
+                  {
+                    "value": "They look like a small group here, but that share is our guess.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
+                      "fontSize": "12pt",
                       "color": "#0F172A"
                     }
                   }
@@ -55,22 +91,18 @@
               {
                 "textRuns": [
                   {
-                    "value": "Selling fruit alone does not cover the costs here. Coconut, rambutan, durian and watermelon are grown in the district, so using them in drinks is an idea to test, not a result.",
+                    "value": "Careful with coconut.  ",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
-                      "color": "#0F172A"
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "12pt",
+                      "color": "#0F766E"
                     }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
+                  },
                   {
-                    "value": "The crop records cover the whole Kuala Muda district, not Merbok alone. The coconut figure jumps about five times between 2021 and 2022, so treat it with care.",
+                    "value": "The official figure jumps about five times between 2021 and 2022.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
+                      "fontSize": "12pt",
                       "color": "#0F172A"
                     }
                   }
@@ -108,6 +140,37 @@
           }
         }
       ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DDE5E4'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "padding": [
         {
           "properties": {
@@ -121,7 +184,7 @@
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "8D"
                 }
               }
             },

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
   "name": "sens",
   "position": {
-    "x": 648,
-    "y": 200,
-    "z": 19000,
-    "height": 320,
-    "width": 608,
-    "tabOrder": 19000
+    "x": 644,
+    "y": 304,
+    "z": 22000,
+    "height": 304,
+    "width": 612,
+    "tabOrder": 22000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -99,26 +99,6 @@
             }
           }
         }
-      ],
-      "labels": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            }
-          }
-        }
       ]
     },
     "visualContainerObjects": {
@@ -135,7 +115,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'What moves the profit most'"
+                  "Value": "'What changes the result most?'"
                 }
               }
             }
@@ -155,6 +135,37 @@
           }
         }
       ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DDE5E4'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "subTitle": [
         {
           "properties": {
@@ -168,7 +179,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Strength of link with profit, 0 to 1 · these are the numbers to measure first'"
+                  "Value": "'A longer bar matters more. Find out these numbers first.'"
                 }
               }
             }

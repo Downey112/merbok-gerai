@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
   "name": "products",
   "position": {
-    "x": 648,
-    "y": 88,
-    "z": 5000,
-    "height": 304,
-    "width": 608,
-    "tabOrder": 5000
+    "x": 644,
+    "y": 156,
+    "z": 7000,
+    "height": 288,
+    "width": 612,
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -105,6 +105,20 @@
                   "Value": "'Top'"
                 }
               }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
             }
           }
         }
@@ -118,6 +132,13 @@
                   "Value": "true"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
             }
           }
         }
@@ -128,7 +149,7 @@
             "maxMarginFactor": {
               "expr": {
                 "Literal": {
-                  "Value": "40L"
+                  "Value": "50L"
                 }
               }
             }
@@ -150,7 +171,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Food and drinks is the only product with a real chance'"
+                  "Value": "'Food and drinks did best in our test runs'"
                 }
               }
             }
@@ -170,6 +191,37 @@
           }
         }
       ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DDE5E4'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "subTitle": [
         {
           "properties": {
@@ -183,7 +235,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Break-even chance at each option''s best area'"
+                  "Value": "'Chance of covering all costs, at the best area for each choice'"
                 }
               }
             }
@@ -196,7 +248,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bars of break-even chance by product and format.'"
+                  "Value": "'Bars of chance by product and kind of place.'"
                 }
               }
             }

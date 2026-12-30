@@ -3,11 +3,11 @@
   "name": "scen",
   "position": {
     "x": 24,
-    "y": 200,
-    "z": 18000,
-    "height": 320,
-    "width": 616,
-    "tabOrder": 18000
+    "y": 304,
+    "z": 21000,
+    "height": 304,
+    "width": 612,
+    "tabOrder": 21000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -55,16 +55,16 @@
         "sort": [
           {
             "field": {
-              "Column": {
+              "Measure": {
                 "Expression": {
                   "SourceRef": {
                     "Entity": "scenarios"
                   }
                 },
-                "Property": "scenario"
+                "Property": "Scenario Chance"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
         ]
       }
@@ -77,13 +77,27 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#0F766E'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "scenarios"
+                        }
+                      },
+                      "Property": "Scenario Colour"
                     }
                   }
                 }
               }
             }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ]
           }
         }
       ],
@@ -135,7 +149,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'The chance changes a lot when the assumptions change'"
+                  "Value": "'What if our guesses are wrong?'"
                 }
               }
             }
@@ -155,6 +169,37 @@
           }
         }
       ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DDE5E4'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "subTitle": [
         {
           "properties": {
@@ -168,7 +213,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Break-even chance at the best area · that area stays first in all 10 cases'"
+                  "Value": "'Chance of covering costs at the best area. The dark bar is our main guess.'"
                 }
               }
             }
@@ -181,7 +226,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bars of break-even chance by scenario.'"
+                  "Value": "'Bars of chance by what-if case.'"
                 }
               }
             }

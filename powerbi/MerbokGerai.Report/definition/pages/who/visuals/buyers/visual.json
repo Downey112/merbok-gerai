@@ -3,11 +3,11 @@
   "name": "buyers",
   "position": {
     "x": 24,
-    "y": 88,
-    "z": 4000,
-    "height": 304,
-    "width": 616,
-    "tabOrder": 4000
+    "y": 156,
+    "z": 6000,
+    "height": 288,
+    "width": 612,
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "hundredPercentStackedBarChart",
@@ -105,6 +105,20 @@
                   "Value": "'Top'"
                 }
               }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
             }
           }
         }
@@ -115,7 +129,21 @@
             "maxMarginFactor": {
               "expr": {
                 "Literal": {
-                  "Value": "40L"
+                  "Value": "50L"
+                }
+              }
+            },
+            "preferredCategoryWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "innerPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "20L"
                 }
               }
             }
@@ -150,7 +178,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Likely buyers in the 10 best areas'"
+                  "Value": "'Who would buy in the 8 best areas'"
                 }
               }
             }
@@ -170,6 +198,37 @@
           }
         }
       ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DDE5E4'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "subTitle": [
         {
           "properties": {
@@ -183,7 +242,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Simulated share of purchases on a teaching day'"
+                  "Value": "'A longer colour means more of the buyers come from that group'"
                 }
               }
             }

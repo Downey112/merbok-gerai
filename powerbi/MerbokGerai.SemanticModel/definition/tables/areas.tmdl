@@ -1,0 +1,81 @@
+table areas
+	lineageTag: bfabb20c-5871-57f0-b030-13c381e72173
+
+	measure East = AVERAGE ( areas[lon] )
+		formatString: 0.000
+		lineageTag: 377c914e-8556-57de-af69-85b94f15d5d4
+
+	measure North = AVERAGE ( areas[lat] )
+		formatString: 0.000
+		lineageTag: aee4f713-00da-5ca6-8ee9-4e93be199fb7
+
+	measure 'People Living There' = SUM ( areas[residents] )
+		formatString: #,0
+		lineageTag: 34824256-3d31-5459-8b1a-6ded29a2e49a
+
+	column area
+		dataType: string
+		lineageTag: 921b52c8-1627-5205-806a-831b2b129350
+		summarizeBy: none
+		sourceColumn: area
+		sortByColumn: area_rank
+
+	column area_rank
+		dataType: int64
+		formatString: 0
+		lineageTag: bcd13cc7-2b13-5234-aeea-ffcd4524afa3
+		summarizeBy: none
+		sourceColumn: area_rank
+
+	column tier
+		dataType: string
+		lineageTag: 23d0c968-bbe9-5546-8178-d26904fe5153
+		summarizeBy: none
+		sourceColumn: tier
+		sortByColumn: tier_order
+
+	column tier_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f84fdde-4a78-5c79-9ad3-24562c5a1203
+		summarizeBy: none
+		sourceColumn: tier_order
+
+	column lat
+		dataType: double
+		formatString: 0.000
+		lineageTag: d8ba901b-732a-56e8-b6a5-396dd55f6b1c
+		summarizeBy: none
+		sourceColumn: lat
+
+	column lon
+		dataType: double
+		formatString: 0.000
+		lineageTag: 44d17834-eaf5-5945-8a92-d8261defcde9
+		summarizeBy: none
+		sourceColumn: lon
+
+	column residents
+		dataType: int64
+		formatString: #,0
+		lineageTag: d4acbc31-ef79-590c-bc07-a6d3b0719639
+		summarizeBy: none
+		sourceColumn: residents
+
+	partition areas = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\areas.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {
+				        {"area", type text},
+				        {"area_rank", Int64.Type},
+				        {"tier", type text},
+				        {"tier_order", Int64.Type},
+				        {"lat", type number},
+				        {"lon", type number},
+				        {"residents", Int64.Type}
+				    }, "en-US")
+				in
+				    Typed

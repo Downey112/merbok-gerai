@@ -3,11 +3,11 @@
   "name": "map",
   "position": {
     "x": 24,
-    "y": 200,
-    "z": 20000,
-    "height": 496,
+    "y": 264,
+    "z": 21000,
+    "height": 440,
     "width": 560,
-    "tabOrder": 20000
+    "tabOrder": 21000
   },
   "visual": {
     "visualType": "scatterChart",
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "options"
+                      "Entity": "areas"
                     }
                   },
-                  "Property": "zone"
+                  "Property": "area"
                 }
               },
-              "queryRef": "options.zone",
-              "nativeQueryRef": "zone",
+              "queryRef": "areas.area",
+              "nativeQueryRef": "area",
               "displayName": "Area",
               "active": true
             }
@@ -40,15 +40,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "options"
+                      "Entity": "areas"
                     }
                   },
                   "Property": "tier"
                 }
               },
-              "queryRef": "options.tier",
+              "queryRef": "areas.tier",
               "nativeQueryRef": "tier",
-              "displayName": "Food gerai rank"
+              "displayName": "Group"
             }
           ]
         },
@@ -59,13 +59,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "options"
+                      "Entity": "areas"
                     }
                   },
                   "Property": "East"
                 }
               },
-              "queryRef": "options.East",
+              "queryRef": "areas.East",
               "nativeQueryRef": "East"
             }
           ]
@@ -77,13 +77,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "options"
+                      "Entity": "areas"
                     }
                   },
                   "Property": "North"
                 }
               },
-              "queryRef": "options.North",
+              "queryRef": "areas.North",
               "nativeQueryRef": "North"
             }
           ]
@@ -95,14 +95,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "options"
+                      "Entity": "areas"
                     }
                   },
-                  "Property": "Residents"
+                  "Property": "People Living There"
                 }
               },
-              "queryRef": "options.Residents",
-              "nativeQueryRef": "Residents"
+              "queryRef": "areas.People Living There",
+              "nativeQueryRef": "People Living There"
             }
           ]
         }
@@ -125,6 +125,20 @@
                   "Value": "'Top'"
                 }
               }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
             }
           }
         }
@@ -140,6 +154,13 @@
               }
             },
             "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "gridlineShow": {
               "expr": {
                 "Literal": {
                   "Value": "false"
@@ -165,6 +186,13 @@
                   "Value": "false"
                 }
               }
+            },
+            "gridlineShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
             }
           }
         }
@@ -179,6 +207,172 @@
                 }
               }
             }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F766E'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "areas"
+                          }
+                        },
+                        "Property": "tier"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Best 5'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#8CC5BE'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "areas"
+                          }
+                        },
+                        "Property": "tier"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Next 15'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#CBD5E1'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "areas"
+                          }
+                        },
+                        "Property": "tier"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Other areas'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#B45309'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "areas"
+                          }
+                        },
+                        "Property": "tier"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'UiTM campus'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
           }
         }
       ]
@@ -217,6 +411,37 @@
           }
         }
       ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DDE5E4'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "subTitle": [
         {
           "properties": {
@@ -230,7 +455,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'One dot = one zone · bigger = more residents · UiTM is in the centre'"
+                  "Value": "'Each dot is an area. A bigger dot means more people. The small orange ring is UiTM.'"
                 }
               }
             }
@@ -243,7 +468,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Dot map of 92 zones around UiTM Merbok.'"
+                  "Value": "'Dot map of 92 areas around the UiTM campus.'"
                 }
               }
             }

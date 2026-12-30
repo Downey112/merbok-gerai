@@ -1,10 +1,6 @@
 table sensitivity
 	lineageTag: 617ab61e-bb89-58a4-ae3d-445788621757
 
-	measure 'Input Effect' = SUM ( sensitivity[effect] )
-		formatString: +0.00;-0.00
-		lineageTag: 3e8a96f3-4761-50fe-b808-050d4e3ff0a1
-
 	measure 'Input Strength' = SUM ( sensitivity[strength] )
 		formatString: 0.00
 		lineageTag: 099644f9-4ba8-5ac8-9c6f-6594d84c574a

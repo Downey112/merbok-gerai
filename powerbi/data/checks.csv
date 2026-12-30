@@ -1,0 +1,12 @@
+question,what_we_did,what_happened,verdict,check_order
+Did we do the sums right?,Wrote new code and used the same data and guesses,Same best area. The chance differs by at most 0.8 points,Holds up,1
+Was it luck?,Ran it 20 times with new random numbers,"On average, the same area came first 20 out of 20 times",Holds up,2
+Does it win every single test run?,Looked at each test run on its own,No. It was the best area in 34% of single runs,Weak spot,3
+Did we favour UiTM?,Took out the extra customers from UiTM,"The same area still came first, chance 27%",Holds up,4
+Did our guesses about habits decide it?,Tried 300 random sets of buying habits,The same area came first in 100% of them,Holds up,5
+What if habits differ from area to area?,Let each area buy half to one and a half times as much,The same area came first in 51% of 300 tries,Weak spot,6
+Did the way we cut up the map decide it?,Worked it out again with circles all over the map,The best circle is 0.4 km from our best area,Holds up,7
+Are food stalls missing from the map?,"Added 1 more stall for every 500 residents, then every 100","Chance falls to 15%, then 1% and another area wins",Weak spot,8
+Is this only a head count?,Compared our 10 best areas with the 10 most crowded,"9 of the 10 are the same, so where people live decides most of it",Weak spot,9
+Is the computer model fair to every place?,"Compared its guesses with the map, by crowd size",In busy areas it guesses 32% more food places than the map shows,Weak spot,10
+Is it built on facts?,Counted where each number came from,46 of the 49 numbers we put in are our own guesses,Weak spot,11
