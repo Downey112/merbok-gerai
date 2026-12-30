@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
   "name": "s_product",
   "position": {
-    "x": 768,
-    "y": 12,
-    "z": 3000,
-    "height": 70,
-    "width": 240,
-    "tabOrder": 3000
+    "x": 24,
+    "y": 80,
+    "z": 4000,
+    "height": 68,
+    "width": 612,
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "slicer",
@@ -28,7 +28,7 @@
               },
               "queryRef": "options.product",
               "nativeQueryRef": "product",
-              "displayName": "Product",
+              "displayName": "What would you sell?",
               "active": true
             }
           ]
@@ -42,7 +42,7 @@
             "mode": {
               "expr": {
                 "Literal": {
-                  "Value": "'Dropdown'"
+                  "Value": "'Basic'"
                 }
               }
             }
@@ -62,7 +62,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Product'"
+                  "Value": "'What would you sell?'"
                 }
               }
             }
@@ -125,6 +125,13 @@
                   }
                 ]
               }
+            },
+            "orientation": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
             }
           }
         }
@@ -157,13 +164,44 @@
           }
         }
       ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DDE5E4'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "general": [
         {
           "properties": {
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Choose a product.'"
+                  "Value": "'Choose what to sell.'"
                 }
               }
             }

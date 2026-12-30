@@ -2,18 +2,18 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
   "name": "test",
   "position": {
-    "x": 24,
-    "y": 88,
-    "z": 3000,
-    "height": 168,
-    "width": 616,
-    "tabOrder": 3000
+    "x": 850,
+    "y": 532,
+    "z": 8000,
+    "height": 172,
+    "width": 406,
+    "tabOrder": 8000
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
-        "Values": {
+        "Category": {
           "projections": [
             {
               "field": {
@@ -28,67 +28,25 @@
               },
               "queryRef": "model_test.model",
               "nativeQueryRef": "model",
-              "displayName": "Model"
-            },
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
                       "Entity": "model_test"
                     }
                   },
-                  "Property": "deviance"
+                  "Property": "Found"
                 }
               },
-              "queryRef": "model_test.deviance",
-              "nativeQueryRef": "deviance",
-              "displayName": "Error (lower is better)"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "model_test"
-                    }
-                  },
-                  "Property": "top10_capture"
-                }
-              },
-              "queryRef": "model_test.top10_capture",
-              "nativeQueryRef": "top10_capture",
-              "displayName": "Outlets found in top 10%"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "model_test"
-                    }
-                  },
-                  "Property": "top10_lo"
-                }
-              },
-              "queryRef": "model_test.top10_lo",
-              "nativeQueryRef": "top10_lo",
-              "displayName": "Low"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "model_test"
-                    }
-                  },
-                  "Property": "top10_hi"
-                }
-              },
-              "queryRef": "model_test.top10_hi",
-              "nativeQueryRef": "top10_hi",
-              "displayName": "High"
+              "queryRef": "model_test.Found",
+              "nativeQueryRef": "Found"
             }
           ]
         }
@@ -97,116 +55,68 @@
         "sort": [
           {
             "field": {
-              "Column": {
+              "Measure": {
                 "Expression": {
                   "SourceRef": {
                     "Entity": "model_test"
                   }
                 },
-                "Property": "deviance"
+                "Property": "Found"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
     },
     "objects": {
-      "total": [
+      "dataPoint": [
         {
           "properties": {
-            "totals": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F766E'"
+                    }
+                  }
                 }
               }
             }
           }
         }
       ],
-      "columnHeaders": [
+      "categoryAxis": [
         {
           "properties": {
-            "wordWrap": {
+            "maxMarginFactor": {
+              "expr": {
+                "Literal": {
+                  "Value": "40L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
-            }
-          }
-        }
-      ],
-      "columnWidth": [
-        {
-          "properties": {
-            "value": {
+            },
+            "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "150D"
+                  "Value": "1D"
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "model_test.model"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "140D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "model_test.deviance"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "150D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "model_test.top10_capture"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "60D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "model_test.top10_lo"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "60D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "model_test.top10_hi"
           }
         }
       ]
@@ -225,7 +135,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Test on map areas the model had not seen'"
+                  "Value": "'Does the computer model help?'"
                 }
               }
             }
@@ -245,6 +155,37 @@
           }
         }
       ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DDE5E4'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "subTitle": [
         {
           "properties": {
@@ -258,7 +199,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Low and High = 95% interval · negative binomial was chosen'"
+                  "Value": "'Share of food places found. It helps only a little.'"
                 }
               }
             }
@@ -271,41 +212,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Table of model test results.'"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "padding": [
-        {
-          "properties": {
-            "top": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
-                }
-              }
-            },
-            "bottom": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
-                }
-              }
-            },
-            "left": {
-              "expr": {
-                "Literal": {
-                  "Value": "16D"
-                }
-              }
-            },
-            "right": {
-              "expr": {
-                "Literal": {
-                  "Value": "16D"
+                  "Value": "'Bars of food places found by each method.'"
                 }
               }
             }

@@ -3,11 +3,11 @@
   "name": "notes",
   "position": {
     "x": 24,
-    "y": 528,
-    "z": 20000,
-    "height": 168,
+    "y": 614,
+    "z": 23000,
+    "height": 98,
     "width": 1232,
-    "tabOrder": 20000
+    "tabOrder": 23000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,10 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "How the calculator works",
+                    "value": "Good to know",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "12pt",
+                      "fontSize": "13pt",
                       "color": "#0F172A"
                     }
                   }
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Costs per month: RM1,700 per worker, rent, RM12 a day to run, RM200 equipment, RM150 licences and repairs, 26 days open. Half of each sale goes on ingredients, 8% is wasted and packaging is RM0.50.",
+                    "value": "We also count RM12 a day to run the stall and RM350 a month for equipment and repairs, open 26 days. Out of each RM7 sale, RM3.50 buys ingredients, RM0.56 is waste and RM0.50 is packaging. The minimum wage is RM1,700, and RM2,000 from June 2027.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",
@@ -43,19 +43,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Your own RM1,700 pay is counted as a cost. Breaking even means everyone, you included, has been paid.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
-                      "color": "#0F172A"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Count passers-by for a few days before you spend money. The customer number is simulated, not measured.",
+                    "value": "A higher price can lose customers in real life, but not here. The Where page shows a bigger loss (RM1,050) because it changes every cost and price, not only these four.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",
@@ -96,6 +84,37 @@
           }
         }
       ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DDE5E4'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "padding": [
         {
           "properties": {
@@ -109,7 +128,7 @@
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "8D"
                 }
               }
             },

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
   "name": "s_rent",
   "position": {
-    "x": 768,
-    "y": 12,
-    "z": 4000,
+    "x": 336,
+    "y": 80,
+    "z": 5000,
     "height": 70,
-    "width": 240,
-    "tabOrder": 4000
+    "width": 304,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "slicer",
@@ -28,7 +28,7 @@
               },
               "queryRef": "rent.rent",
               "nativeQueryRef": "rent",
-              "displayName": "Rent per month",
+              "displayName": "Rent a month",
               "active": true
             }
           ]
@@ -62,7 +62,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Rent per month'"
+                  "Value": "'Rent a month'"
                 }
               }
             }
@@ -157,13 +157,44 @@
           }
         }
       ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DDE5E4'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "general": [
         {
           "properties": {
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Rent per month'"
+                  "Value": "'Rent a month'"
                 }
               }
             }

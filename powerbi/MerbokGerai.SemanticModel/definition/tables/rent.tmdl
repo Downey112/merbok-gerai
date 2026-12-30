@@ -3,7 +3,7 @@ table rent
 
 	column rent
 		dataType: int64
-		formatString: "RM"0
+		formatString: "RM"#,0
 		lineageTag: 9061e1de-07b0-5867-a9c2-3445432abbd3
 		summarizeBy: none
 		sourceColumn: rent

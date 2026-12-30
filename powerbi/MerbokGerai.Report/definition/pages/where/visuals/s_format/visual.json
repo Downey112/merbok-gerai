@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
   "name": "s_format",
   "position": {
-    "x": 1016,
-    "y": 12,
-    "z": 4000,
-    "height": 70,
-    "width": 240,
-    "tabOrder": 4000
+    "x": 644,
+    "y": 80,
+    "z": 5000,
+    "height": 68,
+    "width": 612,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "slicer",
@@ -28,7 +28,7 @@
               },
               "queryRef": "options.format",
               "nativeQueryRef": "format",
-              "displayName": "Format",
+              "displayName": "What kind of place?",
               "active": true
             }
           ]
@@ -42,7 +42,7 @@
             "mode": {
               "expr": {
                 "Literal": {
-                  "Value": "'Dropdown'"
+                  "Value": "'Basic'"
                 }
               }
             }
@@ -62,7 +62,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Format'"
+                  "Value": "'What kind of place?'"
                 }
               }
             }
@@ -115,7 +115,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'Gerai'"
+                                "Value": "'Gerai (stall)'"
                               }
                             }
                           ]
@@ -124,6 +124,13 @@
                     }
                   }
                 ]
+              }
+            },
+            "orientation": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
               }
             }
           }
@@ -157,13 +164,44 @@
           }
         }
       ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DDE5E4'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "general": [
         {
           "properties": {
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Choose a format.'"
+                  "Value": "'Choose a kind of place.'"
                 }
               }
             }

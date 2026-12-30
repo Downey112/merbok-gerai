@@ -3,11 +3,11 @@
   "name": "crops",
   "position": {
     "x": 24,
-    "y": 400,
-    "z": 6000,
-    "height": 296,
-    "width": 616,
-    "tabOrder": 6000
+    "y": 452,
+    "z": 8000,
+    "height": 252,
+    "width": 612,
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -135,7 +135,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'What local farmers grow'"
+                  "Value": "'What farmers nearby grow'"
                 }
               }
             }
@@ -155,6 +155,37 @@
           }
         }
       ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DDE5E4'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "subTitle": [
         {
           "properties": {
@@ -168,7 +199,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Kuala Muda district, 2024 harvest in tonnes · eight largest crops in the district table'"
+                  "Value": "'Tonnes harvested in 2024 in the whole Kuala Muda district, not Merbok alone'"
                 }
               }
             }

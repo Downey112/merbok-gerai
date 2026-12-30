@@ -8,15 +8,18 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["DataFolder", "options", "buyers", "crops", "scenarios", "sensitivity", "model_test", "sources", "price", "rent", "workers"]
+annotation PBI_QueryOrder = ["DataFolder", "options", "areas", "buyers", "crops", "scenarios", "sensitivity", "model_test", "checks", "sources", "price", "rent", "workers", "pay"]
 
 ref table options
+ref table areas
 ref table buyers
 ref table crops
 ref table scenarios
 ref table sensitivity
 ref table model_test
+ref table checks
 ref table sources
 ref table price
 ref table rent
 ref table workers
+ref table pay

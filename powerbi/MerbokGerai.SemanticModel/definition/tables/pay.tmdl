@@ -1,0 +1,21 @@
+table pay
+	lineageTag: 84511ed7-1e84-50cf-93fa-18c308a7b67d
+
+	column pay
+		dataType: int64
+		formatString: "RM"#,0
+		lineageTag: 132c239f-e7f6-5c77-9571-c34fb0fc1933
+		summarizeBy: none
+		sourceColumn: pay
+
+	partition pay = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\pay.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {
+				        {"pay", Int64.Type}
+				    }, "en-US")
+				in
+				    Typed

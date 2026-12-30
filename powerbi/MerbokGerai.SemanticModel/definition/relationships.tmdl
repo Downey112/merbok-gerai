@@ -1,0 +1,3 @@
+relationship 2078bce8-bf7c-5697-9177-ca90ebe450bf
+	fromColumn: options.zone
+	toColumn: areas.area

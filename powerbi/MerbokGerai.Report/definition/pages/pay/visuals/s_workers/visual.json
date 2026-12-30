@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
   "name": "s_workers",
   "position": {
-    "x": 1016,
-    "y": 12,
-    "z": 5000,
+    "x": 648,
+    "y": 80,
+    "z": 6000,
     "height": 70,
-    "width": 240,
-    "tabOrder": 5000
+    "width": 304,
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "slicer",
@@ -28,7 +28,7 @@
               },
               "queryRef": "workers.workers",
               "nativeQueryRef": "workers",
-              "displayName": "Workers, you included",
+              "displayName": "Workers, including you",
               "active": true
             }
           ]
@@ -62,7 +62,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Workers, you included'"
+                  "Value": "'Workers, including you'"
                 }
               }
             }
@@ -157,13 +157,44 @@
           }
         }
       ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DDE5E4'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "general": [
         {
           "properties": {
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Workers, you included'"
+                  "Value": "'Workers, including you'"
                 }
               }
             }

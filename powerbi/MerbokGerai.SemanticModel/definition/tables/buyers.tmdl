@@ -30,6 +30,7 @@ table buyers
 		lineageTag: f01b2c60-9104-5bb7-9d4b-b2f812cbff85
 		summarizeBy: none
 		sourceColumn: zone
+		sortByColumn: rank
 
 	column rank
 		dataType: int64
