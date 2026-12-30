@@ -4,16 +4,16 @@
 
 **[Open the live Power BI report](https://app.powerbi.com/view?r=eyJrIjoiZTVkYTc4ZDctYTVhZC00MTExLWIxZmEtNDNlNGNhN2EzZDFjIiwidCI6ImNkY2JiMGUyLTlmZWEtNGY1NC04NjcwLTY3MjcwNzc5N2FkYSIsImMiOjEwfQ%3D%3D)** (no sign-in needed)
 
-![The four report pages](docs/report-pages.png)
+![The six report pages](docs/report-pages.png)
 
 ## What it found
 
 | Question | Answer |
 |---|---|
-| Which area first? | A zone about 1.1 km from UiTM, near Kampung Alor Bemban. It stays first in all 10 scenarios tested. |
+| Which area first? | A zone about 1.1 km from UiTM, near Kampung Alor Bemban. It stays first in all 10 scenarios tested, mostly because the most people live there. Treat it as the first place to visit, not a winner. |
 | What to sell? | Food and drinks. Fruit or daily goods alone almost never cover the costs in the simulation. |
 | Will it pay? | **Probably not under the base assumptions.** A food gerai there covers its costs in 30% of simulated cases, after paying every worker (the owner too) RM1,700 or more. |
-| How many customers are needed? | About 42 a day at RM7 each, with RM250 rent and one worker. The simulation expects about 39. |
+| How many customers are needed? | About 42 a day at RM7 each, with RM250 rent and one worker. The simulation expects about 38, averaged over teaching weeks and semester breaks. |
 | What matters most? | How strongly people are drawn to other places to eat. Halve it and the chance is 61%; double it and it is 9%. |
 
 These are scenario results. Nobody has counted passers-by or sales in Merbok for this project.
@@ -22,7 +22,8 @@ These are scenario results. Nobody has counted passers-by or sales in Merbok for
 1. Merbok and its surroundings are split into 2,447 hexagons of about 0.7 km2. Merbok means the 92 within 5 km of UiTM.
 2. A **negative binomial regression** learns how many food outlets are normal for a place from the 2,355 zones around Merbok, then predicts Merbok.
 3. A **Monte Carlo simulation** runs 10,000 cases for each zone, product and format. Every input is in [`assumptions.csv`](assumptions.csv), marked `cited` or `assumed`.
-4. Tables are stored in **MongoDB** and shown in a four-page **Power BI** report.
+4. Tables are stored in **MongoDB** and shown in a six-page **Power BI** report written in everyday language.
+5. A **bias check** ([`src/bias_check.py`](src/bias_check.py)) recalculates the result with separate code and then tries to break it.
 
 ## Did the model earn its place?
 | Test (food outlets) | Population only | Negative binomial | Random forest |
@@ -35,7 +36,25 @@ These are scenario results. Nobody has counted passers-by or sales in Merbok for
 - The random forest was not clearly better, so the simpler model was kept, using a rule set before seeing the results.
 - Leaving the model out of the simulation does not change the best area. Its role is small, and this project does not claim otherwise.
 
+## Is it biased? Eleven checks
+| Check | Result |
+|---|---|
+| Recalculated with separate code (same data and assumptions) | Same best area; chances within 0.8 points |
+| 20 fresh sets of random numbers | Same area first on average, 20 of 20 |
+| Extra UiTM customers removed | Same area first, chance 27% |
+| 300 random sets of group buying habits | Same area first in all |
+| Hexagons replaced by circles over the raw map | Best circle is 0.4 km away |
+| **Weak:** single simulated cases | Best in only 34% of them |
+| **Weak:** buying habits differ by area (50% to 150%) | Same area first in only 51% of 300 tries; a 30% cut there alone costs it first place |
+| **Weak:** stalls missing from the map | One extra per 500 residents cuts the chance to 15%; one per 100 puts another area first |
+| **Weak:** close to a head count | 9 of the 10 best areas are also the 10 most populated |
+| **Weak:** model error by size | Predicts 32% more outlets than mapped in busy zones, 22% fewer in middle ones |
+| **Weak:** inputs | 46 of 49 are assumptions |
+
+So the result is good for choosing where to visit first, not where to open. The full table is in [`bias_checks.csv`](data/output/bias_checks.csv).
+
 ## What went wrong along the way
+- An earlier version of the calculator used teaching-week customers for the whole year, which was slightly too hopeful. It now averages in the semester breaks.
 - The first simulation gave a 98% chance of covering costs. A review found that it counted every student as a passer-by, could count students twice, and left out packaging, waste and repairs. Fixing that gave 30%.
 - The first shop model did not converge: 38 zones have fish or prawn ponds and none has a mapped shop. That input was removed.
 
@@ -50,7 +69,7 @@ These are scenario results. Nobody has counted passers-by or sales in Merbok for
 uv venv .venv; uv pip install -r requirements.txt
 .\run_all.ps1
 ```
-Needs MongoDB 8.2. Data downloads on the first run and is reused after that; `src/fetch.py --refresh` gets newer data, which will change the numbers slightly. Then open `powerbi/MerbokGerai.pbip` and press Refresh. `run_all.ps1` points the report at your own folder; to do only that, run `python scripts/build_powerbi.py`.
+Needs MongoDB 8.2. Data downloads on the first run and is reused after that; `src/fetch.py --refresh` gets newer data, which will change the numbers slightly. The bias check takes about 80 seconds. Then open `powerbi/MerbokGerai.pbip` and press Refresh. `run_all.ps1` points the report at your own folder; to do only that, run `python scripts/build_powerbi.py`.
 
 ## Licence
 Code: MIT. The data keeps its own licences: OpenStreetMap-derived tables are under ODbL, and WorldPop, ESA WorldCover and OpenDOSM data are under CC BY 4.0.
