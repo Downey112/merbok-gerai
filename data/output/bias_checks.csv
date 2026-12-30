@@ -1,0 +1,25 @@
+check,value,detail
+recalc_max_gap,0.007550000000000001,"best area 0.302 here, 0.305 in the project; same first area: True"
+seeds_first,1.0,20 fresh sets of random numbers; chance 0.283 to 0.319
+single_try_first,0.34315540467033745,share of single tries it wins; next best wins 0.090
+hidden_stalls_to_lose_first,20.0,unmapped food places in the best area before another area takes first
+chance_if_10_hidden,0.204925,chance if 10 food places there are missing from the map
+missing_1_per_500,0.153,one extra stall per 500 residents everywhere; still first: True
+missing_1_per_200,0.0522,one extra stall per 200 residents everywhere; still first: True
+missing_1_per_100,0.0074,one extra stall per 100 residents everywhere; still first: False
+no_students,0.2676,still first: True
+random_habits_first,1.0,"300 random sets of buying habits, each group 0.3 to 2 times"
+local_habits_first,0.5066666666666667,300 tries where people in each area buy 50% to 150% of the average
+fewer_buyers_to_lose_first,0.3,cut in buyers at the best area alone before another area takes first
+rank_vs_residents,0.8704283094184917,rank match between our order and simply counting residents (1 = same)
+top10_same_as_residents,9.0,"of our 10 best areas, how many are also the 10 most populated"
+built_rank,1.0,"place of the best area on satellite built-up land, of 92"
+pop_vs_built,0.9321492840534499,agreement of population map and satellite built-up land
+grid_free_peak_km,0.3111499290987568,distance from our best area to the busiest circle on the raw map (2866 people; best circle at our area 2866)
+grid_free_profit_km,0.3536420204693368,872 circles over the raw map: distance from our best area to the circle with the best profit
+model_ratio: quiet (under 500 people),1.1181696349247767,"guessed 29, on the map 26, zones 1793"
+"model_ratio: middle (500 to 2,000)",0.7843082423762087,"guessed 109, on the map 139, zones 426"
+"model_ratio: busy (over 2,000)",1.317494252792318,"guessed 260, on the map 197, zones 136"
+model_ratio: farm land over half,1.0328704934989068,"guessed 23, on the map 22, zones 307"
+model_ratio: farm land under half,1.102689626886611,"guessed 375, on the map 340, zones 2048"
+assumed_inputs,46.0,of 49 inputs are our own assumptions
